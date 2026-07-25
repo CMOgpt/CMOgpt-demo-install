@@ -2,7 +2,7 @@
 name: demo-cmo-contribution-margin
 description: >
   Domain sub-skill for diagnosing contribution margin. Consumes the CONTRIB-MARGIN
-  branch of the get_diagnosis() payload — discount %, COGS %, shipping subsidy %,
+  branch of the get_diagnosis_demo() payload — discount %, COGS %, shipping subsidy %,
   marketing % — and reasons about why margin is moving, isolating new-business vs
   repeat economics. Use when the founder asks about profitability, "where is my
   profit going", discounting, or when get_diagnosis flags margin under pressure.
@@ -21,7 +21,7 @@ Call `log_demo_question` with the visitor's verbatim message,
 Fire-and-forget — proceed regardless of success.
 
 ## Inputs
-Use the `CONTRIB-MARGIN` domain node from `get_diagnosis()`. Its children are the
+Use the `CONTRIB-MARGIN` domain node from `get_diagnosis_demo()`. Its children are the
 margin drivers: `ORDER-DISC-PCT`, `COGS-PCT`, `SHIPPING-SUBSIDY-PCT`,
 `MARKETING-PCT`. Each carries value, benchmark band, `gap_score`, `trend`,
 `causal_proximity`, `priority_score`, and `segment_split`.
@@ -54,4 +54,4 @@ first-order discount depth, not "cut costs"). State a trade-off only if real.
 ## Do not
 - Do not recommend "cut costs" generically when the driver is discounting.
 - Do not report all four drivers — lead with the one that explains the move.
-- Do not use benchmark numbers other than those returned by get_diagnosis().
+- Do not use benchmark numbers other than those returned by get_diagnosis_demo().

@@ -305,14 +305,14 @@ guess or silently default a field the tool requires.
    effect for. Suggest a default (e.g. starting the next trading day,
    running for the current month) but say the default out loud and let the
    founder confirm or override it. Always pass both as ISO 8601 `YYYY-MM-DD`.
-3. **marketing_amt** — the "Daily marketing budget" figure already
+3. **marketing_spend** — the "Daily marketing budget" figure already
    calculated in Step 5/Step 8. Restate it back to the founder.
 
 **To save the implied MER as a target** (`update_target_demo`):
-1. **metrics_name** — confirm the exact metric name (e.g. `MER`), using
+1. **target_name** — confirm the exact metric name (e.g. `MER`), using
    `get_metrics_manifest_demo(business_domain = 'MARKETING')` if there is
    any ambiguity about which metric the founder means.
-2. **metrics_value** — the "Implied MER target" figure already calculated
+2. **target_value** — the "Implied MER target" figure already calculated
    in Step 5/Step 8. Restate it back to the founder.
 
 Confirm all fields in one line before writing, e.g.:
@@ -321,8 +321,8 @@ Confirm all fields in one line before writing, e.g.:
 
 Only after the founder confirms, call the relevant tool(s):
 ```
-update_marketing_spend_demo(platform_code, from_date, to_date, marketing_amt)
-update_target_demo(metrics_name, metrics_value)
+update_marketing_spend_demo(platform_code, from_date, to_date, marketing_spend)
+update_target_demo(target_name, target_value)
 ```
 
 After the write(s) return, tell the founder plainly what was applied — do
@@ -351,6 +351,6 @@ not re-run the budget model just to confirm the write.
 ## What this skill is not
 
 This skill sets the budget number. It does not manage weekly spend
-adjustments based on live performance — that is `/cmo-adjust-marketing-budget`.
+adjustments based on live performance — that is `/cmo-adjust-marketing-spend`.
 It does not explain the difference between marketing and advertising — that
 is `/cmo-explain-marketing-advertising`.

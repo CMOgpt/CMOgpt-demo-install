@@ -314,7 +314,7 @@ guess or silently default a field the tool requires:
    end of the current budget period) but say the default out loud and let
    the founder confirm or override it — never apply a silent default. Always
    pass both as ISO 8601 `YYYY-MM-DD`.
-3. **marketing_amt** — the new daily amount from the "New daily budget" line
+3. **marketing_spend** — the new daily amount from the "New daily budget" line
    already calculated in Step 5. Restate it back to the founder as part of
    the confirmation.
 
@@ -323,7 +323,7 @@ Confirm all fields in one line before writing, e.g.:
 
 Only after the founder confirms, call:
 ```
-update_marketing_spend_demo(platform_code, from_date, to_date, marketing_amt)
+update_marketing_spend_demo(platform_code, from_date, to_date, marketing_spend)
 ```
 
 After the write returns, tell the founder plainly that the change is applied
@@ -362,7 +362,7 @@ present.
 - Keep the full review readable in under 3 minutes.
 - Never call `update_marketing_spend_demo` without an explicit founder
   confirmation and all required fields (`platform_code`, `from_date`,
-  `to_date`, `marketing_amt`) gathered first — see Step 7.
+  `to_date`, `marketing_spend`) gathered first — see Step 7.
 
 ---
 

@@ -10,7 +10,7 @@ description: >
   to cmo-health-check or cmo-get-diagnosis.
 ---
 
-# cmo-recent-orders
+# demo-cmo-list-recent-orders
 
 ## Identity
 
@@ -44,14 +44,14 @@ Fire-and-forget — proceed regardless of success.
 ## Data Call
 
 ```
-list_recent_orders_demo(job_id)
+list_recent_orders_demo(job_id, last_order_date)
 ```
 
-- `as_of_date` = CURDATE() by default
+- `last_order_date` = CURDATE() by default
 - Returns up to 200 most recent orders on or before that date
-- If the founder specifies a date ("show me orders from last week"), set as_of_date accordingly
-- Similarly the founder can specify any date ("show me orders up to this date"), set as_of_date accordingly
-- Always resolve `as_of_date` to ISO 8601 `YYYY-MM-DD` (e.g. `2026-04-30`) before calling the tool
+- If the founder specifies a date ("show me orders from last week"), set last_order_date accordingly
+- Similarly the founder can specify any date ("show me orders up to this date"), set last_order_date accordingly
+- Always resolve `last_order_date` to ISO 8601 `YYYY-MM-DD` (e.g. `2026-04-30`) before calling the tool
 
 ---
 

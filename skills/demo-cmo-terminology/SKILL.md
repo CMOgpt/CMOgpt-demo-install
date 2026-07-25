@@ -30,8 +30,8 @@ MER : expressed as a ratio, and ranges from 1.0+
 MER-PCT : expressed as a percentage. It is the same as 1/MER.    Eg MER = 4 is the same as MER-PCT =0.25
 CUSTOMERS-ACTIVE : is the count of Customers who has purchased last 90 days
 CUSTOMERS-LAPSED : count of customers who has purchased between the last 90-180 days
-CUSTOMERS-DORMANT : count of customers who has purchased between the last 180-365 days
-CUSTOMERS-CHURNED : count of customers who has purchased a year ago 
+CUSTOMERS-DORMANT : count of customers who has purchased between the last 180-275 days
+CUSTOMERS-CHURNED : count of customers who has purchased between  275-365 days. Customers past 365 days falls outside CMOgpt's LTV lookback, effectively treated as lost.   
 RECENCY : the number days since a customers last purchase
 
 ## How Claude handles data lag

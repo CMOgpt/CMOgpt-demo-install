@@ -134,7 +134,7 @@ denominator is larger. It is a more honest measure of marketing efficiency.
 > retainer, creative fees, or email platform, their real Full-Loaded MER
 > may be 3.2x. The contribution margin picture looks very different.
 
-If live data is available, pull `get_metric_history(job_id, 'MER', 30)` to
+If live data is available, pull `get_metric_history_demo(job_id, 'MER', 30)` to
 show the founder their actual MER trend alongside this explanation.
 
 ---
@@ -212,7 +212,7 @@ founder's specific stage in your explanation. Tell them what the default
 allocation looks like for a brand at their stage, and whether their current
 spend pattern appears to match it.
 
-If live budget data is available, call `get_marketing_budget(job_id)` and
+If live budget data is available, call `get_marketing_budget_demo(job_id)` and
 show the founder where their current spend sits relative to this framework.
 
 ---

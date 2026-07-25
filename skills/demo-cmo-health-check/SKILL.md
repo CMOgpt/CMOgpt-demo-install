@@ -88,7 +88,7 @@ From the response, read:
 
 ### Step 3 — Pull the six critical health indicators
 
-Call  `get_metric_history(job_id, <metric>, 60)` for each of these metrics, (gives current 30 vs prior 30 for comparison):
+Call  `get_metric_history_demo(job_id, <metric>, 60)` for each of these metrics, (gives current 30 vs prior 30 for comparison):
 ```
 get_metric_history_demo(job_id, 'AOV', 30)
 get_metric_history_demo(job_id, 'BUDGET-DAILY', 30)
@@ -226,7 +226,7 @@ out of stock.
 
 Router hook and health-check verdict now share one spine — same three numbers, same "bought growth" reframe, same MER-is-lagging insight — so a visitor moving from the front door into the review experiences one continuous, sharpening argument that ends on the connect-your-store CTA.
 
-> If the demo dataset is refreshed: re-run `get_diagnosis(job_id,'SALES-AMT',30,3)`,
+> If the demo dataset is refreshed: re-run `get_diagnosis_demo(job_id,'SALES-AMT',30,3)`,
 > update the table in Edit 5, and re-sync the router hook so the two stay identical.
 
 ---

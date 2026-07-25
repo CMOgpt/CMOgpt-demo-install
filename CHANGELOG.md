@@ -4,6 +4,74 @@ All notable changes to the **CMOgpt Demo** plugin are documented here.
 
 ---
 
+## [1.4] — 2026-07-25
+
+### Merged forward from plugin-prod (had not been synced in a long time)
+
+The demo SP is now a duplicate of prod's in the DB, so demo's tool params and skill
+content need to track prod's 1:1 (with `_demo` tool-name suffixes and the demo-specific
+sample-store framing layered on top). This release closes the gap — see
+`plugin-prod/CHANGELOG.md` [1.4] for the underlying content fixes this was merged from.
+
+### Skills — new (5 skills demo never had)
+
+- `demo-cmo-analyze-cohort` — acquisition-cohort profitability tracking
+- `demo-cmo-analyze-customer-profitability` — RFM segmentation / LTV concept anchor
+- `demo-cmo-analyze-ltv` — contribution LTV:CAC and payback playbook
+- `demo-cmo-inspect-customer` — single-customer profitability drill-down
+- `demo-cmo-update-marketing-spend-business-target` — marketing spend and target
+  update reference
+
+Each adapted to demo conventions: `_demo` tool suffixes, `log_demo_question` logging,
+sample-store framing, and the standard connect-your-store CTA.
+
+### Bug fixes — tool calls missing the `_demo` suffix (would have failed live)
+
+- `demo-cmo-explain-marketing-advertising` — `get_metric_history`/`get_marketing_budget`
+  called without the `_demo` suffix
+- `demo-cmo-contribution-margin` — three instances of bare `get_diagnosis()`
+- `demo-cmo-health-check` — bare `get_metric_history(...)` and `get_diagnosis(...)`
+- `demo-cmo-router` — bare `get_diagnosis` in the hook-recompute note
+- `demo-cmo-set-marketing-budget` — broken reference `/cmo-adjust-marketing-budget`
+  (not a real skill name) → `/cmo-adjust-marketing-spend`
+- `demo-cmo-list-recent-orders` — stale heading `# cmo-recent-orders` →
+  `# demo-cmo-list-recent-orders`; param name `as_of_date` → `last_order_date`
+  (matches the shared DB schema)
+
+### Param naming reconciled to match the shared DB schema
+
+- `marketing_amt` → `marketing_spend`, `metrics_name`/`metrics_value` →
+  `target_name`/`target_value` across `demo-cmo-adjust-marketing-spend`,
+  `demo-cmo-set-marketing-budget`, `demo-cmo-primary`
+- `focus_metric`/`focus_domain` → `metrics_code` in `demo-cmo-get-diagnosis`,
+  `demo-cmo-build-profit`
+- `demo-cmo-primary`'s tool catalog normalized (inconsistent casing like
+  `get_LTV_distribution_demo`/`list_LTV_customers_demo` lower-cased; `get_ltv_segment_demo`
+  → `get_ltv_segments_demo`); added the `skill_name`-required governance section mirrored
+  from `cmo-primary`; added `get_business_domain_demo`, previously undeclared
+
+### Manifest
+
+- `plugin.json` — added 7 previously-missing tool declarations:
+  `get_business_domain_demo`, `get_cohort_analysis_demo`, `get_customer_profitability_demo`,
+  `get_ltv_distribution_demo`, `get_ltv_segments_demo`, `get_trading_week_demo`,
+  `list_ltv_customers_demo`
+- Corrected `update_marketing_spend_demo`/`update_target_demo` descriptions to
+  `marketing_spend`/`target_name`/`target_value`
+- Added the 6 new skills to `skills[]`; verified `skills[]` matches the `skills/` folder
+  exactly (18 skills total)
+- Extended `capabilities.useCases` to cover cohort analysis, customer-profitability
+  concepts, LTV/payback, single-customer inspection, and spend/target updates
+- Bumped `version` to `1.4` to align with `plugin-prod` and `plugin-debug`
+
+### Skills — new
+
+- `demo-cmo-version` — reports the installed plugin version, build, and release date, so
+  it's possible to tell which build is active when multiple plugin versions may be
+  installed. Content matches `plugin-prod`'s `cmo-version` except `Environment : Demo`
+
+---
+
 ## [1.1] — 2026-07-07
 
 ### Tools — new (write access)

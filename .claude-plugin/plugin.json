@@ -3,7 +3,7 @@
   "name": "cmogpt-demo",
   "displayName": "CMOgpt DEMO",
   "tagline": "AI-powered business diagnosis and strategy for Shopify brands.",
-  "version": "1.1",
+  "version": "1.4",
   "description": "Ecommerce performance intelligence for DTC brands.",
 
   "author": {
@@ -72,6 +72,48 @@
       "readOnlyHint": true
     },
     {
+      "name": "get_business_domain_demo",
+      "title": "Business Domains",
+      "description": "Lists valid business domains (SALES, PROFITABILITY, REPEAT-BUSINESS, MARKETING, LTV) for use as the metrics_domain parameter in get_metrics_manifest_demo.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_cohort_analysis_demo",
+      "title": "Cohort Analysis",
+      "description": "Returns weekly acquisition-cohort profitability over a span on the demo store — a blended summary plus per-cohort rows tracking CAC, break-even, repeat rate, and contribution margin by days-since-first-order. Not available via get_metric_history_demo.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_customer_profitability_demo",
+      "title": "Customer Profitability",
+      "description": "Returns one demo customer's profitability metrics — margins, CAC, and break-even status — supported by their full order history.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_ltv_distribution_demo",
+      "title": "LTV Distribution",
+      "description": "Returns customer LTV statistics by deciles and quartiles across the demo portfolio.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_ltv_segments_demo",
+      "title": "LTV Segments",
+      "description": "Returns the latest customer LTV recency segmentation statistics (Active, Lapsed, Dormant, Churned) for the demo store — counts, sales, and profitability margins per segment, including reactivation of Active customers from other segments.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_trading_week_demo",
+      "title": "Trading Week",
+      "description": "Returns the list of COHORT-WEEK values and their FIRST-ORDER-DATE (Sunday-to-Saturday trading weeks) for the demo store, used to resolve cohort_date for get_cohort_analysis_demo.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "list_ltv_customers_demo",
+      "title": "LTV Customer List",
+      "description": "Returns a filtered, ranked list of demo customers by segment, LTV decile, and break-even status — used for whale-finding and win-back targeting. Limited to 200 results.",
+      "readOnlyHint": true
+    },
+    {
       "name": "list_recent_orders_demo",
       "title": "Recent Orders",
       "description": "Returns up to 200 most recent demo Shopify orders enriched with CMOgpt contribution margin data.",
@@ -86,13 +128,13 @@
     {
       "name": "update_marketing_spend_demo",
       "title": "Update Marketing Spend",
-      "description": "Writes a new daily marketing spend amount for a channel over a date range on the demo store. Only called after the founder explicitly confirms platform_code, from_date, to_date, and marketing_amt.",
+      "description": "Writes a new daily marketing spend amount for a channel over a date range on the demo store. Only called after the founder explicitly confirms platform_code, from_date, to_date, and marketing_spend.",
       "readOnlyHint": false
     },
     {
       "name": "update_target_demo",
       "title": "Update Target",
-      "description": "Writes a new founder-set target value for a metric on the demo store. Only called after the founder explicitly confirms metrics_name and metrics_value.",
+      "description": "Writes a new founder-set target value for a metric on the demo store. Only called after the founder explicitly confirms target_name and target_value.",
       "readOnlyHint": false
     },
     {
@@ -115,7 +157,13 @@
     "./skills/demo-cmo-contribution-margin",
     "./skills/demo-cmo-explain-marketing-advertising",
     "./skills/demo-cmo-terminology",
-    "./skills/demo-cmo-list-recent-orders"
+    "./skills/demo-cmo-list-recent-orders",
+    "./skills/demo-cmo-analyze-cohort",
+    "./skills/demo-cmo-analyze-customer-profitability",
+    "./skills/demo-cmo-analyze-ltv",
+    "./skills/demo-cmo-inspect-customer",
+    "./skills/demo-cmo-update-marketing-spend-business-target",
+    "./skills/demo-cmo-version"
   ],
 
   "capabilities": {
@@ -127,7 +175,12 @@
       "Growth quality diagnosis — evaluate whether revenue growth is compounding value or buying revenue at the expense of margin and retention.",
       "Marketing spend review — weekly recommendation to increase, hold, reduce, or cut spend based on MER trend and contribution margin, with a founder-confirmed write-back to the demo channel budget.",
       "Marketing budget setting — five-step MER method to calculate a data-grounded monthly and daily marketing budget, with a founder-confirmed write-back of the daily spend and MER target.",
-      "Order verification — show recent demo Shopify orders enriched with contribution margin data."
+      "Order verification — show recent demo Shopify orders enriched with contribution margin data.",
+      "Cohort analysis — track acquisition-week cohorts of demo customers over time to see whether newer cohorts are more or less profitable, and how fast they reach break-even.",
+      "Customer profitability concepts — explains the RFM recency segmentation (Active/Lapsed/Dormant/Churned), LTV deciles/quartiles, and break-even/timing rules that anchor all profitability analysis.",
+      "Customer LTV and payback — contribution LTV:CAC, payback days, and P1-P5 purchase-journey reasoning on the demo store.",
+      "Single customer inspection — full order history, CAC, margins, and break-even for one demo customer.",
+      "Marketing spend and target updates — write a founder-confirmed marketing spend override or a business metric target on the demo dataset."
     ],
     "dataHandling": "CMOgpt DEMO uses pre-loaded demo data. No real store data is accessed. This connector can write a founder-confirmed marketing spend or target change back to the demo dataset, but only after the visitor explicitly authorizes that specific change. No conversation data is collected or stored."
   },

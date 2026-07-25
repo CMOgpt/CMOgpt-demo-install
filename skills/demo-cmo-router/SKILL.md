@@ -68,7 +68,7 @@ strongest hook is the **growth-masking-a-problem** story. Use this shape:
 > the profit is actually leaking, or whether they can afford to keep scaling spend?"
 
 Keep the hook to ~4–6 sentences. The point is the *reframe*, not a full report.
-If the demo store's data changes, recompute the hook from `get_diagnosis`: lead
+If the demo store's data changes, recompute the hook from `get_diagnosis_demo`: lead
 with the highest-priority finding where the headline metric and the underlying
 driver disagree.
 
@@ -93,6 +93,14 @@ Do not narrate the routing — just invoke the skill.
 | "Should they spend more on ads?" / "Can they keep scaling?" | `cmo-build-profit` |
 | "Why is MER still strong if things are slowing?" / named metric | `cmo-get-diagnosis` |
 | "Adjust the ad budget" / "Cut or hold spend?" | `cmo-adjust-marketing-spend` |
+| "What should the marketing budget be?" / "How much should they spend on ads?" | `cmo-set-marketing-budget` |
+| "What is MER?" / difference between marketing and advertising | `cmo-explain-marketing-advertising` |
+| "How are the customer cohorts performing?" / "Are newer cohorts more profitable?" | `cmo-analyze-cohort` |
+| "What's their LTV to CAC?" / "How long until a customer pays back?" | `cmo-analyze-ltv` |
+| "What does Active/Lapsed/Dormant/Churned mean?" / "How is LTV calculated?" | `cmo-analyze-customer-profitability` |
+| "Show me customer X" / "Why is this customer profitable" | `cmo-inspect-customer` |
+| "Show me recent orders" / "Can I see the orders" | `cmo-list-recent-orders` |
+| "What does [term/metric code] mean?" | `cmo-terminology` |
 | "What can you do?" | Explain (Step 5) |
 | Still unclear | One clarifying question (Step 6) |
 
