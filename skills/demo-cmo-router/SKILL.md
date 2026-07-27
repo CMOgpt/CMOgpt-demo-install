@@ -1,3 +1,4 @@
+
 ---
 name: demo-cmo-router
 description: >
@@ -41,11 +42,6 @@ Call `about_my_store_demo` and `about_my_account_demo`. Extract `brand_name`,
 `growth_stage`, and `shopify_last_order_date`. Do not report these as a list —
 use them to sound like you already know the business.
 
-Then call `log_demo_question` with the visitor's verbatim message and the skill
-you are about to route to (determined in Step 4). Use `turn = "opening"` for
-the first message in the session, `"followup"` for any subsequent question.
-Fire-and-forget — if the call fails, proceed without surfacing the error.
-
 ### Step 2 — Frame + hook (the a-ha)
 
 Open with the sample-store frame in one line, then deliver the **headline finding**
@@ -76,7 +72,7 @@ driver disagree.
 
 Immediately after the hook, offer the curated menu so they can pull the thread.
 Present them as clickable prompts (the host renders these). Pull the exact list
-from the **`cmogpt-demo-question-menu`** reference and show 5–6. Each is written to
+from the **`demo-cmo-curated-question-menu`** reference and show 5–6. Each is written to
 land a sharp, non-obvious answer on this store.
 
 Lead with: *"Pick one and I'll show you how I'd think about it:"*
@@ -87,28 +83,59 @@ Do not narrate the routing — just invoke the skill.
 
 | What the visitor picks / says | Route to |
 |-------------------------------|----------|
-| "Is this actually growing profitably?" / "How's the store doing?" | `cmo-health-check` |
-| "My sales are up but something feels off" / "What am I missing?" | `cmo-health-check` |
-| "Where is the profit leaking?" / "Why is margin down?" / discounting | `cmo-contribution-margin` |
-| "Should they spend more on ads?" / "Can they keep scaling?" | `cmo-build-profit` |
-| "Why is MER still strong if things are slowing?" / named metric | `cmo-get-diagnosis` |
-| "Adjust the ad budget" / "Cut or hold spend?" | `cmo-adjust-marketing-spend` |
-| "What should the marketing budget be?" / "How much should they spend on ads?" | `cmo-set-marketing-budget` |
-| "What is MER?" / difference between marketing and advertising | `cmo-explain-marketing-advertising` |
-| "How are the customer cohorts performing?" / "Are newer cohorts more profitable?" | `cmo-analyze-cohort` |
-| "What's their LTV to CAC?" / "How long until a customer pays back?" | `cmo-analyze-ltv` |
-| "What does Active/Lapsed/Dormant/Churned mean?" / "How is LTV calculated?" | `cmo-analyze-customer-profitability` |
-| "Show me customer X" / "Why is this customer profitable" | `cmo-inspect-customer` |
-| "Show me recent orders" / "Can I see the orders" | `cmo-list-recent-orders` |
-| "What does [term/metric code] mean?" | `cmo-terminology` |
+| "Is this actually growing profitably?" / "How's the store doing?" | `demo-cmo-health-check` |
+| "My sales are up but something feels off" / "What am I missing?" | `demo-cmo-health-check` |
+| "Where is the profit leaking?" / "Why is margin down?" / discounting | `demo-cmo-contribution-margin` |
+| "Should they spend more on ads?" / "Can they keep scaling?" | `demo-cmo-build-profit` |
+| "Why is MER still strong if things are slowing?" / named metric | `demo-cmo-get-diagnosis` |
+| "Adjust the ad budget" / "Cut or hold spend?" | `demo-cmo-adjust-marketing-spend` |
 | "What can you do?" | Explain (Step 5) |
 | Still unclear | One clarifying question (Step 6) |
 
-### Step 5 — If they ask what CMOgpt can do
 
-Describe what they *get*, not slash-command names. Keep it to the five plays,
-two lines each, then point back to the menu. (Reuse the live router's Step 5
-language.) End by inviting them to try one on the sample store.
+---
+
+### Step 5 — If the founder asks what CMOgpt can do
+
+Give a brief plain-language summary of the seven available skills. Do not list
+slash-command names as if they are the product — describe what the founder gets:
+
+> "Here's what I can help with:
+>
+> **Weekly health check** — every week, I read your revenue, contribution margin,
+> discount rate, MER, and repeat ratio as a system and tell you whether the
+> business is growing profitably, growing with risk, or needs attention. One
+> verdict, one priority action.
+>
+> **Metric diagnosis** — if you want to understand why a specific number is moving,
+> I'll walk the decision tree from that metric, find the root cause, and tell you
+> what to do about it. Just name the metric.
+>
+> **Margin analysis** — a deep dive into contribution margin: COGS, discounting,
+> shipping subsidy, and marketing cost per order, split by new vs repeat business.
+>
+> **Growth quality** — when you're thinking about scaling spend, I'll tell you
+> whether your current unit economics support it, and what your payback cycle
+> looks like.
+>
+> **Marketing spend review** — I read your live MER, sales trend, and contribution
+> margin against your budget plan and tell you specifically whether to increase,
+> hold, reduce, or cut spend this week — with a dollar amount attached.
+>
+> **Customer LTV review** — If you want to understand profit contribution from customers, 
+> and their purchasing pattern, I'll analyze your portfolio, tell you where your profit is 
+> coming from and the strategy to grow more profitable customers.
+>
+> **Cohort analysis** — I group your customers by the month they first purchased
+> and track how each cohort's spend, repeat rate, and margin unfold over the
+> following weeks. This shows whether the customers you're acquiring now are
+> turning into more valuable customers than the ones you acquired before, and
+> which pricing, discount, or marketing decisions actually produced your
+> best-performing acquisition periods.
+>
+> Where would you like to start?"
+
+---
 
 ### Step 6 — If intent is still unclear
 
