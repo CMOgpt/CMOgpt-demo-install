@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "CMOgpt Demo": {
-      "url": "https://connector.cmogpt.io/mcp-demo"
+      "url": "https://mcp-demo.cmogpt.io/mcp-demo"
     }
   }
 }

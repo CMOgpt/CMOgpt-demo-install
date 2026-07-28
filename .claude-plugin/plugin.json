@@ -12,7 +12,7 @@
     "url": "https://cmogpt.io"
   },
   "server": {
-    "url": "https://connector.cmogpt.io/mcp-demo",
+    "url": "https://mcp-demo.cmogpt.io/mcp-demo",
     "transport": "http-sse"
   },
 
