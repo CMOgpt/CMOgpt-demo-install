@@ -70,6 +70,18 @@ sample-store framing, and the standard connect-your-store CTA.
   it's possible to tell which build is active when multiple plugin versions may be
   installed. Content matches `plugin-prod`'s `cmo-version` except `Environment : Demo`
 
+### Visual output convention (demo host cards/chips)
+
+- `demo-cmo-primary` — added a "Visual output convention" section: Why-drivers render as
+  metric cards (2-4 max, colored by state not category), multi-action Next renders as a
+  ranked step list, menus/follow-ups render as chips — never restated as prose
+- Cross-referenced from `demo-cmo-adjust-marketing-spend`, `demo-cmo-analyze-cohort`,
+  `demo-cmo-analyze-customer-profitability`, `demo-cmo-analyze-ltv`, `demo-cmo-build-profit`,
+  `demo-cmo-get-diagnosis`, `demo-cmo-health-check`, `demo-cmo-set-marketing-budget`
+- Fixed `demo-cmo-analyze-customer-profitability`: convention note was placed after the
+  CTA line, which broke the "CTA is always the final line" rule — moved above the CTA to
+  match the other skills
+
 ---
 
 ## [1.1] — 2026-07-07

@@ -113,6 +113,10 @@ where relevant.
 **What to do next** — one specific action. If the founder asked "should I
 spend more?", answer directly: yes or no, and the single reason. No hedging.
 
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.
+
 ---
 
 ## Reasoning Framework

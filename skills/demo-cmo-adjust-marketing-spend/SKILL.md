@@ -284,6 +284,10 @@ The specific budget change with numbers.
 **Watch items (if any):**
 One or two early-warning signals to monitor next week, even on a Hold.
 
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.
+
 ---
 
 ### Step 7 — Confirm and apply the change (only if the founder asks)

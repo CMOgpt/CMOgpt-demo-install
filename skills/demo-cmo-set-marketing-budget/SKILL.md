@@ -277,6 +277,11 @@ Close with: "To track performance against this budget weekly, use
 
 ---
 
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.
+
+
 ### Step 9 — Confirm and apply the change (only if the founder asks)
 
 > **Implementer note:** this step depends on `list_channel_demo`, a tool

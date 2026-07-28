@@ -199,6 +199,10 @@ Example of bad (description, not interpretation):
 are equally urgent, name both and explain the trade-off clearly so the founder
 can decide.
 
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.
+
 ---
 
 ## Do not

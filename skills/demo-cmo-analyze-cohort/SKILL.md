@@ -51,6 +51,10 @@ Other ratios such as cohort_contribution_margin_PCT, cohort_contribution_LTV_CAC
 To analyze or compare to a different cohort, use get_cohort_analysis_demo(job_id, cohort_date=?).  
 Compare based on the DAYS-SINCE-FIRST-ORDER between the two cohort can give you progress 'benchmark' against a known point.
 
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.
+
 Close with the standard one-line CTA (see `demo-cmo-primary` CTA convention):
 
 > *This is our sample store. Want this cohort read on your own customers?

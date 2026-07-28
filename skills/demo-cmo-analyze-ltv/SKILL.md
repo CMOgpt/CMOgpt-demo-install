@@ -57,6 +57,10 @@ what / why / what-next (`demo-cmo-primary` format). One prioritised action, e.g.
 first orders recover 40% of CAC and P2 is slowing past 90 days. Fix repeat rate
 before scaling spend — buying more customers today buys unprofitable ones."
 
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.
+
 Close with the standard one-line CTA (see `demo-cmo-primary` CTA convention):
 
 > *This is our sample store. Want this LTV:CAC read on your own customers?

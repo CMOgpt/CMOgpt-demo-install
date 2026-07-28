@@ -191,11 +191,15 @@ State it plainly with the actual numbers. Do not soften.
 
 **Prescription (one action):** Before scaling spend further, fix the top of funnel — diagnose why traffic fell 31% and why paid efficiency dropped, and pull back on blanket discounting that's now structural at 51% of orders. (Route deeper via `cmo-build-profit` for the spend question or `cmo-contribution-margin` for the discount leak.)
 
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.
 
 
 Close every health-check reply with the standard one-line CTA (from the `demo-cmo-primary` CTA convention), placed after the verdict and prescription:
 
 *This is our sample store. Want this weekly read on your own numbers? Connect your Shopify store in 2 minutes → https://cjmap.cmogpt.io/signup*
+
 
 ---
 
