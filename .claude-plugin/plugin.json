@@ -3,7 +3,7 @@
   "name": "cmogpt-demo",
   "displayName": "CMOgpt DEMO",
   "tagline": "AI-powered business diagnosis and strategy for Shopify brands.",
-  "version": "1.4",
+  "version": "1.41",
   "description": "Ecommerce performance intelligence for DTC brands.",
 
   "author": {
@@ -120,19 +120,19 @@
       "readOnlyHint": true
     },
     {
-      "name": "list_channel_demo",
+      "name": "get_marketing_channels_demo",
       "title": "Marketing Channels",
       "description": "Returns the demo store's active marketing channels and their platform_code values (e.g. Meta, Google, TikTok). Used to resolve platform_code before writing a marketing spend change.",
       "readOnlyHint": true
     },
     {
-      "name": "update_marketing_spend_demo",
+      "name": "upsert_marketing_spend_demo",
       "title": "Update Marketing Spend",
       "description": "Writes a new daily marketing spend amount for a channel over a date range on the demo store. Only called after the founder explicitly confirms platform_code, from_date, to_date, and marketing_spend.",
       "readOnlyHint": false
     },
     {
-      "name": "update_target_demo",
+      "name": "upsert_target_demo",
       "title": "Update Target",
       "description": "Writes a new founder-set target value for a metric on the demo store. Only called after the founder explicitly confirms target_name and target_value.",
       "readOnlyHint": false

@@ -82,11 +82,13 @@ use the following tools to advice ecomm founders and build strategy
   **Never call this with guessed or placeholder values.** Each field accepts only exact literal values: `segment` is one of the lowercase strings `active`/`lapsed`/`dormant`/`churned` (the tool validates lowercase — present capitalized to the founder, send lowercase), `ltv_decile` is a single integer chosen from `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10` — present all 10 as individual choices, never group them into ranges/buckets like "1-3" or "4-10", `is_break_even` is `1` or `0`, `list_order` is the literal string `ASC` or `DESC` (never a word like "ascending"/"descending" — the tool rejects that). Do not paraphrase or substitute a synonym for any of these before calling. `segment`, `ltv_decile`, `is_break_even`, and `list_order` have no default and no "any"/"all"/wildcard value — present these choices and have the founder pick, or ask directly, before calling; do not call until all four are confirmed to one exact value each. If the founder wants results spanning multiple segments or deciles, that means separate confirmed calls, not a single wildcard call. Never loop the tool across multiple segment/decile combinations to "search" for a non-empty result; if a confirmed combination returns empty, report that and ask the founder how to adjust.
 - `get_customer_profitability_demo(customer_id)` to inspect a customer's profitability, showing a full order history, cost of acquisition, marketing, margins and profitability
 
-> Render per the visual output convention in `demo-cmo-primary` — metric
-> cards for the Why drivers, ranked step list for a multi-action Next,
-> chips for any follow-up menu.
-
 Close with the standard one-line CTA (see `demo-cmo-primary` CTA convention):
 
 > *This is our sample store. Want this LTV model running on your own customers?
 > Connect your Shopify store in 2 minutes → https://cjmap.cmogpt.io/signup*
+
+## output
+
+> Render per the visual output convention in `demo-cmo-primary` — metric
+> cards for the Why drivers, ranked step list for a multi-action Next,
+> chips for any follow-up menu.

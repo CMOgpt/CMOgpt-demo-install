@@ -284,15 +284,9 @@ Close with: "To track performance against this budget weekly, use
 
 ### Step 9 — Confirm and apply the change (only if the founder asks)
 
-> **Implementer note:** this step depends on `list_channel_demo`, a tool
-> that returns the founder's active marketing channels and their
-> `platform_code` values. It does not exist in the current tool set yet —
-> add it to the demo MCP server before this step can run. Until then, this
-> step should be treated as not yet functional.
-
 Presenting a budget model is advice. Writing the new budget or MER target
 back to the business is an action the founder must explicitly authorize. Do
-**not** call `update_marketing_spend_demo` or `update_target_demo`
+**not** call `upsert_marketing_spend_demo` or `upsert_target_demo`
 automatically after Step 8 — only when the founder confirms they want
 CMOgpt to apply it ("yes, set that", "apply this budget", "save that as my
 target").
@@ -300,8 +294,8 @@ target").
 Once confirmed, collect every required field out loud before writing. Never
 guess or silently default a field the tool requires.
 
-**To apply the daily budget** (`update_marketing_spend_demo`):
-1. **platform_code** — call `list_channel_demo(job_id)` to fetch the
+**To apply the daily budget** (`upsert_marketing_spend_demo`):
+1. **platform_code** — call `get_marketing_channels_demo(job_id)` to fetch the
    founder's active channels and show the list (e.g. Meta, Google, TikTok).
    Ask which channel(s) the new budget applies to. If the model is a
    store-wide total across channels, ask the founder how to split it by
@@ -313,7 +307,7 @@ guess or silently default a field the tool requires.
 3. **marketing_spend** — the "Daily marketing budget" figure already
    calculated in Step 5/Step 8. Restate it back to the founder.
 
-**To save the implied MER as a target** (`update_target_demo`):
+**To save the implied MER as a target** (`upsert_target_demo`):
 1. **target_name** — confirm the exact metric name (e.g. `MER`), using
    `get_metrics_manifest_demo(business_domain = 'MARKETING')` if there is
    any ambiguity about which metric the founder means.
@@ -326,8 +320,8 @@ Confirm all fields in one line before writing, e.g.:
 
 Only after the founder confirms, call the relevant tool(s):
 ```
-update_marketing_spend_demo(platform_code, from_date, to_date, marketing_spend)
-update_target_demo(target_name, target_value)
+upsert_marketing_spend_demo(platform_code, from_date, to_date, marketing_spend)
+upsert_target_demo(target_name, target_value)
 ```
 
 After the write(s) return, tell the founder plainly what was applied — do
@@ -343,7 +337,7 @@ not re-run the budget model just to confirm the write.
   discussion of the margin risk.
 - If contribution margin data is unavailable or low-confidence, ask the
   founder for their estimate before proceeding. Do not assume a margin.
-- Never call `update_marketing_spend_demo` or `update_target_demo` without
+- Never call `upsert_marketing_spend_demo` or `upsert_target_demo` without
   an explicit founder confirmation and all required fields gathered first —
   see Step 9.
 - Do not recommend spending more to fix a falling MER. Diagnose the

@@ -292,22 +292,16 @@ One or two early-warning signals to monitor next week, even on a Hold.
 
 ### Step 7 — Confirm and apply the change (only if the founder asks)
 
-> **Implementer note:** this step depends on `list_channel_demo`, a tool
-> that returns the founder's active marketing channels and their
-> `platform_code` values. It does not exist in the current tool set yet —
-> add it to the demo MCP server before this step can run. Until then, this
-> step should be treated as not yet functional.
-
 Presenting a recommendation is advice. Writing it back to the business is an
 action the founder must explicitly authorize. Do **not** call
-`update_marketing_spend_demo` automatically after Step 6 — only when the
+`upsert_marketing_spend_demo` automatically after Step 6 — only when the
 founder confirms they want CMOgpt to apply it ("yes, do it", "apply that",
 "update the budget", "make the change").
 
 Once confirmed, collect every required field out loud before writing. Never
 guess or silently default a field the tool requires:
 
-1. **platform_code** — call `list_channel_demo(job_id)` to fetch the
+1. **platform_code** — call `get_marketing_channels_demo(job_id)` to fetch the
    founder's active channels and show the list (e.g. Meta, Google, TikTok).
    Ask which channel this change applies to. If the recommendation was
    store-wide across multiple channels, ask whether to apply it to one
@@ -327,7 +321,7 @@ Confirm all fields in one line before writing, e.g.:
 
 Only after the founder confirms, call:
 ```
-update_marketing_spend_demo(platform_code, from_date, to_date, marketing_spend)
+upsert_marketing_spend_demo(platform_code, from_date, to_date, marketing_spend)
 ```
 
 After the write returns, tell the founder plainly that the change is applied
@@ -364,7 +358,7 @@ present.
 - Do not use percentage adjustments alone — translate everything into
   dollar amounts the founder can enter into their ad platform today.
 - Keep the full review readable in under 3 minutes.
-- Never call `update_marketing_spend_demo` without an explicit founder
+- Never call `upsert_marketing_spend_demo` without an explicit founder
   confirmation and all required fields (`platform_code`, `from_date`,
   `to_date`, `marketing_spend`) gathered first — see Step 7.
 

@@ -4,6 +4,21 @@ All notable changes to the **CMOgpt Demo** plugin are documented here.
 
 ---
 
+## [1.41] — 2026-08-03
+
+### Bug fixes — tool-name drift against the live demo SP (declarations vs skills out of sync)
+
+- `plugin.json` — renamed declared tools to match the real demo SP: `update_marketing_spend_demo` →
+  `upsert_marketing_spend_demo`, `update_target_demo` → `upsert_target_demo`,
+  `list_channel_demo` → `get_marketing_channels_demo`
+- `demo-cmo-primary` — corrected `get_ltv_segment_demo` (singular) → `get_ltv_segments_demo`
+  (plural, matches `plugin.json` and the live SP)
+- `demo-cmo-adjust-marketing-spend`, `demo-cmo-set-marketing-budget` — updated all tool-call
+  references to the corrected names above; removed stale "Implementer note" blocks claiming
+  `get_marketing_channels_demo` did not yet exist on the demo MCP server (it does)
+- `demo-cmo-update-marketing-spend-business-target` — updated tool-call references to
+  `upsert_marketing_spend_demo` / `upsert_target_demo`
+
 ## [1.4] — 2026-07-25
 
 ### Merged forward from plugin-prod (had not been synced in a long time)

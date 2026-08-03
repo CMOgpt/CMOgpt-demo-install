@@ -23,7 +23,7 @@ Users can override both the marketing budget or the platform spend data.  User c
 On the demo store, this override is sandboxed to the sample dataset — never imply it changes the visitor's own store.
 There are two ways that the user can update marketing spend. 
 1. use CMOgpt UI to update platform spend for a given day
-2. Use Claude tool update_marketing_spend_demo(). This tool needs platform_code, from_date and to_date
+2. Use Claude tool upsert_marketing_spend_demo(). This tool needs platform_code, from_date and to_date
 
 ## cascading hierarchy
 All of these sources are optional. And user may progressively set up marketing spend as they wanted more granular measurement of profitability.
@@ -39,7 +39,7 @@ Users can refresh all the metrics after updating the budget or manual override. 
 # business target
 Users can set business target on the demo dataset. This can be done by 
 1. CMOgpt UI 
-2. use Claude tool update_target_demo()
+2. use Claude tool upsert_target_demo()
 
 Close with the standard one-line CTA (see `demo-cmo-primary` CTA convention):
 
