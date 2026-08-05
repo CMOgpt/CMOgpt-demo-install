@@ -4,6 +4,35 @@ All notable changes to the **CMOgpt Demo** plugin are documented here.
 
 ---
 
+## [1.42] — 2026-08-05
+
+### Token optimization (client-requested)
+
+- `demo-cmo-primary` — trimmed stray blank lines around frontmatter
+- `demo-cmo-router` — trimmed stray blank line; fixed stale skill-name references
+  (`demo-cmo-diagnose-metrics` → `demo-cmo-get-diagnosis`,
+  `demo-cmo-diagnose-contribution-margin` → `demo-cmo-contribution-margin`,
+  `demo-cmo-optimize-marketing-budget` → `demo-cmo-adjust-marketing-spend`,
+  `demo-cmo-measure-customer-ltv` → `demo-cmo-analyze-ltv`) in the "do not use this
+  skill if" list and Step 4 routing table; fixed `about_my_account-demo` /
+  `about_my_store-demo` (hyphen) → `about_my_account_demo` / `about_my_store_demo`
+  (underscore) in Steps 1–2, matching the real tool names
+
+### demo-cmo-primary
+
+- Added "Purpose of CMOgpt-demo" section clarifying the demo's goal: showcase Claude's
+  reasoning over CMOgpt's structured metrics, build the founder's "aha moment" on sample
+  data, and progressively guide discovery across marketing topics grounded in the metrics
+  being explored
+- Added "Output skill (demo build only)" section: replies should stay concise, use
+  icons/symbols to reduce text length, and be optimized for mobile
+
+### Manifest
+
+- Bumped `version` to `1.42`
+
+---
+
 ## [1.41] — 2026-08-03
 
 ### Bug fixes — tool-name drift against the live demo SP (declarations vs skills out of sync)

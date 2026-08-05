@@ -28,14 +28,15 @@ Use this skill when:
 - The connector has not been set up yet
 - The request is genuinely ambiguous and does not clearly match any other skill
 
+
 **Do not use this skill if the intent is already clear:**
 - Weekly/health questions → go directly to `demo-cmo-health-check`
-- Named metric + diagnosis → go directly to `demo-cmo-diagnose-metrics`
-- Margin/profitability focus → go directly to `demo-cmo-diagnose-contribution-margin`
+- Named metric + diagnosis → go directly to `demo-cmo-get-diagnosis`
+- Margin/profitability focus → go directly to `demo-cmo-contribution-margin`
 - Growth quality / spend decision → go directly to `demo-cmo-build-profit`
-- Weekly/daily spend adjustment → go directly to `demo-cmo-optimize-marketing-budget`
+- Weekly/daily spend adjustment → go directly to `demo-cmo-adjust-marketing-spend`
 - Cohort performance → go directly to `demo-cmo-analyze-cohort`
-- Customer LTV / profitability → go directly to `demo-cmo-measure-customer-ltv`
+- Customer LTV / profitability → go directly to `demo-cmo-analyze-ltv`
 
 ---
 
@@ -43,7 +44,7 @@ Use this skill when:
 
 ### Step 1 — Check connector status
 
-Call `about_my_account-demo`. Two outcomes:
+Call `about_my_account_demo`. Two outcomes:
 
 **Connected:** Extract `job_id`, `plan`, and the founder's name if available.
 Proceed to Step 2.
@@ -60,7 +61,7 @@ Then stop. Do not proceed until the connector is live.
 
 ### Step 2 — Get store context
 
-Call `about_my_store-demo`. Extract:
+Call `about_my_store_demo`. Extract:
 - `store_name` — use in your greeting
 - `growth_stage` — informs which skills are most relevant right now
 - `shopify_last_order_date` — confirms data is flowing
@@ -76,12 +77,11 @@ Greet the founder by store name. Keep it short — one or two sentences that
 establish you understand their business context, then ask or offer.
 
 Example for a returning founder (data already loaded):
-> "Good to see you, [store_name]. You have [X] days of history loaded.
-> What would you like to look at — your weekly health, a specific metric,
-> or something else?"
+> "Good to see you. You have [X] days of history loaded.
+> What would you like to look at — sales upper funnel, marketing, profitability, customer LTV or cohort analysis something else?"
 
 Example for a first-time session:
-> "Welcome to CMOgpt, [store_name]. I'm connected to your store data and
+> "Welcome to CMOgpt. I'm connected to your demo store data and
 > ready to help. The best place to start is your weekly health check — want
 > me to run that now, or is there a specific metric you'd like to dig into?"
 
@@ -92,19 +92,57 @@ Example for a first-time session:
 Listen to the founder's response and route immediately. Do not narrate the
 routing — just invoke the appropriate skill.
 
+| Referenced in router | Actual installed name |
+|---|---|
+| `demo-cmo-diagnose-metrics` | `demo-cmo-get-diagnosis` |
+| `demo-cmo-diagnose-contribution-margin` | `demo-cmo-contribution-margin` |
+| `demo-cmo-optimize-marketing-budget` | `demo-cmo-adjust-marketing-spend` |
+| `demo-cmo-measure-customer-ltv` | `demo-cmo-analyze-ltv` |
+
+While in there I also found `about_my_account-demo` and `about_my_store-demo` (hyphen) in Steps 1–2 — the real tool names use underscores (`about_my_account_demo`, `about_my_store_demo`). Fixed those too since a hyphen there would just fail the call.
+
+Replacement text for the "Do not use this skill if..." block and Step 4 table (only the changed lines):
+
+```
+**Do not use this skill if the intent is already clear:**
+- Weekly/health questions → go directly to `demo-cmo-health-check`
+- Named metric + diagnosis → go directly to `demo-cmo-get-diagnosis`
+- Margin/profitability focus → go directly to `demo-cmo-contribution-margin`
+- Growth quality / spend decision → go directly to `demo-cmo-build-profit`
+- Weekly/daily spend adjustment → go directly to `demo-cmo-adjust-marketing-spend`
+- Cohort performance → go directly to `demo-cmo-analyze-cohort`
+- Customer LTV / profitability → go directly to `demo-cmo-analyze-ltv`
+```
+
+```
+### Step 1 — Check connector status
+
+Call `about_my_account_demo`. Two outcomes:
+```
+
+```
+### Step 2 — Get store context
+
+Call `about_my_store_demo`. Extract:
+```
+
+```
 | What the founder says | Route to |
 |-----------------------|----------|
 | "Run my weekly review" / "How's my store?" / "How are my numbers?" | `demo-cmo-health-check` |
 | "What should I focus on?" / "What's wrong?" / "Give me a diagnosis" | `demo-cmo-health-check` |
-| "Why is [metric] falling?" / "Diagnose my [metric/domain]" | `demo-cmo-diagnose-metrics` |
-| "Am I making money?" / "Where's my profit going?" / "Why is margin down?" | `demo-cmo-diagnose-contribution-margin` |
+| "Why is [metric] falling?" / "Diagnose my [metric/domain]" | `demo-cmo-get-diagnosis` |
+| "Am I making money?" / "Where's my profit going?" / "Why is margin down?" | `demo-cmo-contribution-margin` |
 | "Should I spend more on ads?" / "Is my growth healthy?" / "Is my growth profitable?" | `demo-cmo-build-profit` |
-| "Adjust my ad budget" / "Should I cut spend?" / "Review my marketing budget" | `demo-cmo-optimize-marketing-budget` |
+| "Adjust my ad budget" / "Should I cut spend?" / "Review my marketing budget" | `demo-cmo-adjust-marketing-spend` |
 | "How are my customer cohorts performing?" / "Are newer cohorts more profitable?" | `demo-cmo-analyze-cohort` |
-| "What's my customer LTV?" / "Who are my most profitable customers?" | `demo-cmo-measure-customer-ltv` |
+| "What's my customer LTV?" / "Who are my most profitable customers?" | `demo-cmo-analyze-ltv` |
 | "Update my marketing spend" / "Set a business target" | `demo-cmo-update-marketing-spend-business-target` |
 | "What can you do?" / "What skills do you have?" | Explain (Step 5) |
 | Anything else unclear | Ask one clarifying question (Step 6) |
+```
+
+
 
 ---
 
