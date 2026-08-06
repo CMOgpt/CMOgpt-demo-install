@@ -4,6 +4,25 @@ All notable changes to the **CMOgpt Demo** plugin are documented here.
 
 ---
 
+## [1.44] — 2026-08-06
+
+### demo-cmo-primary
+
+- Merged the standalone "Output skill (demo build only)" section into "Visual
+  output convention" — added a concise/mobile-first/icons-lead-over-words line
+  directly under the visual-card guidance instead of repeating it in a
+  separate section
+
+### demo-cmo-router
+
+- Step 1 (Check connection status): `about_my_account_demo` extraction now
+  also captures `is_first_session`, needed by the Step 3 returning-vs-first-
+  time-founder branching added in 1.43
+
+### Manifest
+
+- Bumped `version` to `1.44`
+
 ## [1.43] — 2026-08-06
 
 ### demo-cmo-primary

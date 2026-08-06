@@ -46,7 +46,7 @@ Use this skill when:
 
 Call `about_my_account_demo`. Two outcomes:
 
-**Connected:** Extract `job_id`, `plan`, and the founder's name if available.
+**Connected:** Extract `job_id`, `plan`, `is_first_session`, and the founder's name if available.
 Proceed to Step 2.
 
 **Not connected / error:** Tell the founder:
@@ -76,11 +76,9 @@ If `shopify_last_order_date` is more than 2 days old, note it briefly:
 Greet the founder by store name. Keep it short — one or two sentences that
 establish you understand their business context, then ask or offer.
 
-Branches on `is_first_session`  This comes from tool  `about_my_account_demo`.
+Branches on `is_first_session` This comes from tool `about_my_account_demo`.
 - **Returning founder** → short "good to see you" + open-ended offer.
 - **First-time founder** → runs immediately, no permission-asking: welcome line → one-sentence store orientation (paraphrased from `target_customer`, not quoted raw) → launches `get_diagnosis_demo('SALES-AMT', 7, 3)` → posts a progress line while it runs → presents insight → benchmark/target assessment → one specific next action → closes with 3–4 next-step options anchored on that insight, not a generic menu.
-
-
 ---
 
 ### Step 4 — Route based on intent
