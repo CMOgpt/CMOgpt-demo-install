@@ -4,6 +4,29 @@ All notable changes to the **CMOgpt Demo** plugin are documented here.
 
 ---
 
+## [1.43] — 2026-08-06
+
+### demo-cmo-primary
+
+- Added "How to expand into other topics" section: after any reply that surfaces a
+  finding, close with exactly one next-step suggestion grounded in an unexplored
+  metric or domain, without repeating a domain already offered and declined
+- Output skill: replies may now use emoji (in addition to icons/symbols) to reduce
+  text length
+
+### demo-cmo-router
+
+- Step 3 (Greet and orient): replaced the two static greeting examples with explicit
+  branching on `is_first_session` (from `about_my_account_demo`) — returning founders
+  get a short open-ended offer; first-time founders get an immediate, no-permission-
+  asking flow (welcome → store orientation from `target_customer` → `get_diagnosis_demo`
+  run → insight → benchmark/target assessment → next action → 3–4 anchored next-step
+  options)
+
+### Manifest
+
+- Bumped `version` to `1.43`
+
 ## [1.42] — 2026-08-05
 
 ### Token optimization (client-requested)
