@@ -8,7 +8,7 @@ description: >
 
 # CMOgpt — Version
 
-Version : 1.44
-Build : 260806
-Release date : 2026-08-06
+Version : 1.43
+Build : 260807-09
+Release date : 2026-08-07
 Environment : Demo

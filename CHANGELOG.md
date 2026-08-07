@@ -4,6 +4,66 @@ All notable changes to the **CMOgpt Demo** plugin are documented here.
 
 ---
 
+## [1.46] — 2026-08-07
+
+### demo-cmo-primary
+
+- Replaced the plain-text-first "Visual output convention" with a `cmo-card`
+  fenced-JSON block as the primary output (headline/state, 2-4 metric pills,
+  `doThis`, `goDeeper` chips with `label`/`prompt`) — the demo frontend
+  (cjmap.cmogpt.io) now renders this directly as a visual insight card,
+  with clickable "Go deeper" chips that re-send their `prompt`
+- Dropped the old "Secondary output: HTML card" section (`ui://`/MCP Apps
+  gated variant) — superseded by the `cmo-card` block, which this app
+  renders natively
+- Kept a plain-text fallback template for the rare case the model can't
+  produce valid JSON for the card
+
+### App (cjmap.cmogpt.io frontend)
+
+- Added `InsightCard` component and registered the ` ```cmo-card ` fenced
+  block in the assistant markdown renderer (`message-bubble.tsx`,
+  `insight-card.tsx`), following the same convention already used for
+  ` ```chart ` and ` ```mermaid `
+- "Go deeper" chips call back into the chat's `onSend`, so clicking one
+  sends its `prompt` as the founder's next message
+- Reset button now also sends the `"connect demo store"` trigger message
+  automatically after clearing history, instead of leaving an empty chat
+
+### Manifest
+
+- Bumped `version` to `1.46`
+
+## [1.45] — 2026-08-07
+
+### demo-cmo-primary
+
+- Rewrote "Visual output convention": replaced the host-rendered-card
+  approach with a plain-text-first output contract (headline + 2-4 metric
+  lines + mandatory "Do this" line + "Go deeper" questions + CTA), since
+  most hosts (native chat, Claude Code) don't render custom HTML cards
+- Added an HTML card as a secondary/optional output, gated to hosts
+  confirmed to render it (own demo site, verified MCP Apps `ui://` binding)
+  — never the default, never on Claude Code
+- Added a "bad example" block showing the rejected report-style shape
+
+### demo-cmo-router
+
+- Renumbered steps (0-7): split connector check (Step 0) from a new Step 1
+  reset-trigger override for the "connect demo store" public-demo reset
+  phrase, which forces `is_first_session = true` for the turn regardless of
+  the real account state
+- Step 3 (bootstrap sequence) now spells out the full first-session flow —
+  welcome line, store orientation from `target_customer`, launch
+  `get_diagnosis_demo('SALES-AMT', 7, 3)`, present insight, one next action,
+  3-4 closing options — and applies uniformly whether triggered by a genuine
+  first session or the reset trigger
+- Step 4 (returning founder) now only runs when `is_first_session = false`
+
+### Manifest
+
+- Bumped `version` to `1.45`
+
 ## [1.44] — 2026-08-06
 
 ### demo-cmo-primary
