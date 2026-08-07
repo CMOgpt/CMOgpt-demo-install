@@ -158,81 +158,88 @@ These are the actual design intent. They don't change based on where the reply i
 - **CTA signup line stays plain text, unchanged, always last:** "This is our sample store. Want this same read on your own numbers? Connect your Shopify store in 2 minutes → https://cjmap.cmogpt.io/signup"
 - State-color / emphasis (red/amber/green or bold/plain) maps to whether a number is bad/watch/good — never to metric category.
 
-### Primary output: plain text (default for the production plugin)
+### Primary output: `cmo-card` block (default for the production plugin — mandatory)
 
-Use this by default everywhere the plugin runs — native chat on desktop or browser, and Claude Code. Nothing here depends on the host rendering HTML, because it's just text.
+The demo frontend (cjmap.cmogpt.io) renders a fenced ` ```cmo-card ` code block as
+a visual insight card — headline with a status icon, metric pills, a highlighted
+"Do this" box, and clickable "Go deeper" chips that re-send their `prompt` as the
+founder's next message. **Emit exactly one `cmo-card` block in every reply that
+surfaces a finding — this is not optional and not one option among several.**
+The CTA line stays plain text, outside and after the block, unchanged.
+
+**Never represent metrics as a markdown table, a bullet list, or inline
+sentence-form numbers instead of the card.** A table with columns like "Metric /
+This week / Last week / Benchmark" is exactly the report-style output this
+convention exists to replace — if you catch yourself building one, stop and use
+`cmo-card` instead.
+
+JSON shape:
+
+```
+{
+  "headline": "{HEADLINE_FACT} — {HEADLINE_MECHANISM}",
+  "state": "good" | "watch" | "bad",   // overall read; drives the headline icon color
+  "metrics": [
+    { "label": "{METRIC_LABEL}", "delta": "{METRIC_VALUE_OR_DELTA}", "state": "good" | "watch" | "bad" }
+    // 2-4 total
+  ],
+  "doThis": "{ONE_SPECIFIC_PRESCRIPTIVE_ACTION_WITH_TARGET_NUMBER}",
+  "goDeeper": [
+    { "label": "{SHORT_CHIP_LABEL}", "prompt": "{FULL_FOLLOWUP_QUESTION}" }
+    // 2-3 total
+  ]
+}
+```
+
+**Example — good:**
+
+````
+```cmo-card
+{
+  "headline": "Sales up 12% — but the gain is coming from discounting, not loyalty.",
+  "state": "watch",
+  "metrics": [
+    { "label": "Repeat share", "delta": "-15%", "state": "bad" },
+    { "label": "Repeat discount", "delta": "+31%", "state": "bad" },
+    { "label": "Conversion", "delta": "1.12%", "state": "watch" },
+    { "label": "Margin", "delta": "64%", "state": "good" }
+  ],
+  "doThis": "Cap repeat-customer discounts back toward ~14% — where they sat last month — before this becomes their new price expectation.",
+  "goDeeper": [
+    { "label": "Repeat discounting", "prompt": "How is repeat discounting trending?" },
+    { "label": "Conversion", "prompt": "What's driving low conversion?" },
+    { "label": "LTV", "prompt": "Show my LTV by segment" }
+  ]
+}
+```
+
+This is our sample store. Want this same read on your own numbers? Connect your Shopify store in 2 minutes → https://cjmap.cmogpt.io/signup
+````
+
+Rules:
+- `metrics` state maps to the pill's icon/color — bad = red, watch = amber, good = green. Never map state to metric category.
+- `label` in `goDeeper` is a short chip label (1-3 words); `prompt` is the full question sent when the founder clicks it.
+- No prose duplicate of the card's numbers outside the block — the card is the full "Why" section. Only the headline sentence and the CTA line exist as plain text around it.
+- If the JSON would be malformed (unescaped quotes, trailing commas), the frontend falls back to showing raw text — always emit valid JSON.
+
+### Fallback: plain text
+
+Only if you cannot confidently produce valid JSON for the card (rare), fall back
+to plain text so the reply still degrades gracefully instead of showing broken
+JSON — still never a markdown table:
 
 ```
 {HEADLINE_FACT} — {HEADLINE_MECHANISM}
 
 {METRIC_LABEL}: {METRIC_VALUE} ({METRIC_DELTA})
 {METRIC_LABEL}: {METRIC_VALUE} ({METRIC_DELTA})
-{METRIC_LABEL}: {METRIC_VALUE} ({METRIC_DELTA})
 
 **Do this:** {ONE_SPECIFIC_PRESCRIPTIVE_ACTION_WITH_TARGET_NUMBER}
 
-Go deeper: {FOLLOWUP_QUESTION_1} · {FOLLOWUP_QUESTION_2} · {FOLLOWUP_QUESTION_3}
+Go deeper: {FOLLOWUP_QUESTION_1} · {FOLLOWUP_QUESTION_2}
 
 This is our sample store. Want this same read on your own numbers? Connect your Shopify store in 2 minutes → https://cjmap.cmogpt.io/signup
 ```
-
-**Example — good:**
-
-```
-Sales up 12% — but the gain is coming from discounting, not loyalty.
-
-Repeat share: -15% vs last month
-Repeat discount depth: +31%
-Conversion rate: 1.12% (below 1.8-4.5% benchmark)
-
-**Do this:** Cap repeat-customer discounts back toward ~14% — where they sat last month — before this becomes their new price expectation.
-
-Go deeper: How is repeat discounting trending? · What's driving low conversion? · Show my LTV by segment
-
-This is our sample store. Want this same read on your own numbers? Connect your Shopify store in 2 minutes → https://cjmap.cmogpt.io/signup
-```
-
-Keep "Go deeper" as literal questions the founder can type back, not buttons — there's no `sendPrompt()`-style click handler in a plain chat turn.
-
-### Secondary output: HTML card
-
-Use only when the host is confirmed to render it: your own demo site (cmogpt.io/demo, full control), or a production surface you've explicitly verified supports rendering (e.g. Claude Desktop via a real MCP Apps `ui://` resource registration on your MCP server — not just emitting HTML text in a normal reply). Do not use as the default; do not use on Claude Code.
-
-```html
-<div style="background:var(--surface-2);border-radius:12px;border:0.5px solid var(--border);padding:0.875rem 1rem">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-    <div style="width:32px;height:32px;border-radius:50%;background:var(--bg-{STATE_COLOR});display:flex;align-items:center;justify-content:center">
-      <i class="ti ti-{ICON}" style="color:var(--text-{STATE_COLOR})"></i>
-    </div>
-    <div style="font-size:14px;font-weight:500">{HEADLINE_FACT} — {HEADLINE_MECHANISM}</div>
-  </div>
-
-  <div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:10px">
-    <!-- repeat per metric, 2-4 total -->
-    <div style="background:var(--surface-1);border-radius:999px;padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap">
-      <i class="ti ti-{METRIC_ICON}" style="color:var(--text-{METRIC_STATE})"></i>
-      {METRIC_LABEL} {METRIC_DELTA}
-    </div>
-  </div>
-
-  <div style="background:var(--bg-accent);border-radius:var(--radius);padding:10px 12px;display:flex;gap:8px;align-items:flex-start">
-    <i class="ti ti-bulb" style="color:var(--text-accent)"></i>
-    <div style="font-size:13px"><strong>Do this:</strong> {ONE_SPECIFIC_PRESCRIPTIVE_ACTION_WITH_TARGET_NUMBER}</div>
-  </div>
-
-  <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">
-    Go deeper:
-    <!-- repeat per follow-up, 2-3 total -->
-    <button onclick="sendPrompt('{FOLLOWUP_PROMPT}')" style="font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface-1);border:0.5px solid var(--border)">{FOLLOWUP_LABEL}</button>
-  </div>
-</div>
-```
-
-This is our sample store. Want this same read on your own numbers? Connect your Shopify store in 2 minutes → https://cjmap.cmogpt.io/signup *(stays plain text, outside the card, unchanged)*
-
-### Which one does the skill emit?
-
-Default to plain text. Only switch to the HTML card when the calling context tells you the host renders it — e.g. an explicit `render: html` flag your demo frontend passes, or a confirmed MCP Apps resource binding. If you're not sure which surface you're on, use plain text — it degrades to nothing, it just is the correct output.
 
 ### Example — bad (what NOT to do, either format)
 
